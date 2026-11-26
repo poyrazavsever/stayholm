@@ -1,0 +1,41 @@
+## Build output
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio and IDE settings
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.sln.iml
+
+## Local configuration and secrets
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+*.pfx
+*.p12
+*.key
+*.pem
+
+## Local databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+## Test and coverage output
+[Tt]est[Rr]esult*/
+[Cc]overage*/
+coverage*.json
+coverage*.xml
+
+## Operating system files
+.DS_Store
+Thumbs.db
