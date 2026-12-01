@@ -6,9 +6,9 @@
 
         public string DatabaseName { get; set; }
 
-        public int CategoryCollectionName { get; set; }
-        public int HouseCollectionName { get; set; }
-        public int ReviewCollectionName { get; set; }
-        public int ReservationCollectionName { get; set; }
+        public string CategoryCollectionName { get; set; }
+        public string HouseCollectionName { get; set; }
+        public string ReviewCollectionName { get; set; }
+        public string ReservationCollectionName { get; set; }
     }
 }

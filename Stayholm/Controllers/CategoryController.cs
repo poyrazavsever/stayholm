@@ -1,10 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace Stayholm.Controllers
+namespace MYAcademy_StayholmProject.Controllers
 {
     public class CategoryController : Controller
     {
-        public IActionResult Index()
+        public IActionResult CategoryList()
         {
             return View();
         }

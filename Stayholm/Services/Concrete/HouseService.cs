@@ -1,33 +1,55 @@
-﻿using Stayholm.Dtos.HouseDtos;
+﻿using Amazon.Runtime.Internal;
+using AutoMapper;
+using Microsoft.Extensions.Options;
+using MongoDB.Driver;
+using MYAcademy_AirbnbProject.Entities;
+using Stayholm.Dtos.HouseDtos;
 using Stayholm.Services.Abstract;
+using Stayholm.Settings;
+using System.Runtime.InteropServices;
 
 namespace Stayholm.Services.Concrete
 {
     public class HouseService : IHouseService
     {
-        public Task CreateHouseAsync(CreateHouseDto createHouseDto)
+        private readonly IMongoCollection<House> _houseCollection;
+        private readonly IMapper _mapper;
+
+        public HouseService(IMapper mapper, IOptions<DatabaseSettings> mongoDbSettings)
         {
-            throw new NotImplementedException();
+            var mongoClient = new MongoClient(mongoDbSettings.Value.ConnectionString);
+            var mongoDatabase = mongoClient.GetDatabase(mongoDbSettings.Value.DatabaseName);
+            _houseCollection = mongoDatabase.GetCollection<House>(mongoDbSettings.Value.HouseCollectionName);
+            _mapper = mapper;
         }
 
-        public Task DeleteHouseAsync(string id)
+        public async Task CreateHouseAsync(CreateHouseDto createHouseDto)
         {
-            throw new NotImplementedException();
+            var value = _mapper.Map<House>(createHouseDto);
+            await _houseCollection.InsertOneAsync(value);
         }
 
-        public Task<List<ResultHouseDto>> GetAllHousesAsync()
+        public async Task DeleteHouseAsync(string id)
         {
-            throw new NotImplementedException();
+            await _houseCollection.DeleteOneAsync(x => x.HouseId == id);
         }
 
-        public Task<ResultHouseDto> GetHouseByIdAsync(string id)
+        public async Task<List<ResultHouseDto>> GetAllHousesAsync()
         {
-            throw new NotImplementedException();
+            var values = await _houseCollection.Find(x => true).ToListAsync();
+            return _mapper.Map<List<ResultHouseDto>>(values);
         }
 
-        public Task UpdateHouseAsync(UpdateHouseDto updateHouseDto)
+        public async Task<ResultHouseDto> GetHouseByIdAsync(string id)
         {
-            throw new NotImplementedException();
+            var value = await _houseCollection.Find(x => x.HouseId == id).FirstOrDefaultAsync();
+            return _mapper.Map<ResultHouseDto>(value);
+        }
+
+        public async Task UpdateHouseAsync(UpdateHouseDto updateHouseDto)
+        {
+            var value = _mapper.Map<House>(updateHouseDto);
+            await _houseCollection.FindOneAndReplaceAsync(x => x.HouseId == updateHouseDto.HouseId, value);
         }
     }
 }
