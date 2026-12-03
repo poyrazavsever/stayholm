@@ -1,15 +1,30 @@
+using Stayholm.Services.Abstract;
+using Stayholm.Services.Concrete;
+using Stayholm.Settings;
+using Stayholm.Services.Abstract;
+using Stayholm.Services.Concrete;
+using Stayholm.Settings;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// 1) appsettings.json → DatabaseSettings (IOptions<DatabaseSettings> olarak enjekte edilir)
+builder.Services.Configure<DatabaseSettings>(
+    builder.Configuration.GetSection("DatabaseSettingsKey"));
+
+// 2) AutoMapper — projedeki tüm Profile sınıflarını tarar
+builder.Services.AddAutoMapper(typeof(Program));
+
+// 3) Servisler
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+// İleride: IHouseService, IReviewService, IReservationService, IAppUserService ... aynı şekilde
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -25,5 +40,5 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-
 app.Run();
+
