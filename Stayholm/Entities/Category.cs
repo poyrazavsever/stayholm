@@ -13,6 +13,8 @@ namespace Stayholm.Entities
 
         public string CategoryDescription { get; set; }
 
+        public string CategoryIcon { get; set; }
+
         public bool IsActive { get; set; }
 
     }
