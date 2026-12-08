@@ -1,7 +1,13 @@
-﻿namespace Stayholm.Entities
+﻿using MongoDB.Bson;
+using MongoDB.Bson.Serialization.Attributes;
+
+namespace Stayholm.Entities
 {
     public class Review
     {
+        [BsonId]
+        [BsonRepresentation(BsonType.ObjectId)]
+
         public string ReviewId { get; set; }
 
         public string HouseId { get; set; }
@@ -10,7 +16,7 @@
         public string Comment { get; set; }
         public int Rating { get; set; }
         public DateTime CreatedDate { get; set; }
-        public bool IsApproved { get; set; }
+        public string Status { get; set; }
 
     }
 }

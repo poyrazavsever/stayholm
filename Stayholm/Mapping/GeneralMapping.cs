@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Stayholm.Dtos.CategoryDtos;
+using Stayholm.Dtos.ReviewDtos;
 using Stayholm.Entities;
 
 namespace Stayholm.Mapping
@@ -12,6 +13,13 @@ namespace Stayholm.Mapping
             CreateMap<Category, UpdateCategoryDto>().ReverseMap();
             CreateMap<Category, ResultCategoryDto>().ReverseMap();
             CreateMap<Category, GetByIdCategoryDto>().ReverseMap();
+
+
+            CreateMap<Review, CreateReviewDto>().ReverseMap();
+            CreateMap<Review, UpdateReviewDto>().ReverseMap();
+            CreateMap<Review, ResultReviewDto>().ReverseMap();
+            CreateMap<Review, GetByIdReviewDto>().ReverseMap();
+
         }
     }
 }
