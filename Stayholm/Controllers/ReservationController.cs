@@ -29,7 +29,7 @@ namespace Stayholm.Controllers
         public async Task<IActionResult> CreateReservation(CreateReservationDto createReservationDto)
         {
             await _reservationService.CreateReservationAsync(createReservationDto);
-            return View();
+            return RedirectToAction("ReservationList");
         }
 
 
