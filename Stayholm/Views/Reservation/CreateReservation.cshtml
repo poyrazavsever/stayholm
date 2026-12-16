@@ -1,4 +1,6 @@
-﻿@{
+﻿@using Stayholm.Dtos.ReservationDto
+@model CreateReservationDto
+@{
     Layout = null;
 }
 
@@ -321,102 +323,34 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .modal::backdrop{background:rgba(15,27,45,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .modal[open]{animation:modal-in .18s ease}
 
-/* ------------- ← HIZMET ------------- */
-.rc-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
-.rc-forms{display:grid;gap:20px;min-width:0}
-.rc-head{display:flex;align-items:center;gap:14px}
-.rc-step{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--c-primary-50);color:var(--c-primary);font-weight:800;font-size:14px;flex:none}
-.rc-sub{font-size:13px;color:var(--c-muted);margin-top:2px}
-.rc-body{padding:4px 22px 22px}
-.rc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
-.rc-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.rc-req{color:var(--c-red)}
-.rc-mono{font-family:var(--font-mono);font-size:13px}
-.rc-input-icon{position:relative}
-.rc-input-icon .icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--c-faint);pointer-events:none}
-.rc-input-icon .input{padding-left:38px}
-.rc-suffix{position:relative}
-.rc-suffix .input{padding-right:52px;font-weight:700;font-variant-numeric:tabular-nums}
-.rc-suffix span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:700;color:var(--c-muted)}
-.rc-stepper{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;border:1px solid var(--c-border);border-radius:var(--radius-sm);overflow:hidden;background:var(--c-surface)}
-.rc-stepper:focus-within{border-color:var(--c-primary);box-shadow:var(--ring)}
-.rc-stepper .input{border:0;border-radius:0;text-align:center;font-weight:700;box-shadow:none!important;-moz-appearance:textfield}
-.rc-stepper .input::-webkit-outer-spin-button,.rc-stepper .input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.rc-step-btn{font-size:18px;font-weight:600;color:var(--c-muted);background:var(--c-bg);transition:background .15s,color .15s}
-.rc-step-btn:hover{background:var(--c-primary-50);color:var(--c-primary)}
-.rc-full{grid-column:1/-1}
-.rc-status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.rc-status label{position:relative}
-.rc-status input{position:absolute;opacity:0;pointer-events:none}
-.rc-status span{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px;border:1px solid var(--c-border);border-radius:var(--radius-sm);font-size:13px;font-weight:600;color:var(--c-text);cursor:pointer;transition:border-color .15s,background .15s}
-.rc-status span:hover{border-color:#CBD5E1}
-.rc-status input:checked + span{border-color:var(--c-primary);background:var(--c-primary-50);color:var(--c-ink);box-shadow:0 0 0 1px var(--c-primary)}
-.rc-status input:focus-visible + span{outline:2px solid var(--c-primary);outline-offset:2px}
-.rc-dot{width:8px;height:8px;border-radius:50%;flex:none}
-.rc-dot--warning{background:var(--c-amber)}.rc-dot--success{background:var(--c-green)}.rc-dot--neutral{background:var(--c-gray)}.rc-dot--danger{background:var(--c-red)}
-.field.has-error .input{border-color:var(--c-red)}
-.input-validation-error{border-color:var(--c-red)!important}
-.field-validation-error{font-size:12.5px;font-weight:500;color:var(--c-red)}
-.rc-errors{margin-bottom:16px}
-.rc-errors.validation-summary-valid{display:none}
-.rc-errors ul{margin:0;padding:12px 14px 12px 32px;border-radius:var(--radius);background:var(--c-red-50);color:#7A1B13;font-size:13.5px}
+        @@keyframes modal-in {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(.98)
+            }
 
-/* Özet kartı */
-.rc-summary{position:sticky;top:calc(var(--navbar-h) + 20px);padding:20px;display:grid;gap:18px}
-.rc-summary__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.rc-summary__label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-muted)}
-.rc-stay{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:16px;border-radius:var(--radius);background:var(--c-sidebar);color:#fff}
-.rc-stay small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--c-sidebar-muted)}
-.rc-stay b{display:block;font-size:17px;font-weight:800;margin-top:2px;white-space:nowrap}
-.rc-stay span{display:block;font-size:12px;color:var(--c-sidebar-text)}
-.rc-stay__mid{text-align:center;padding:6px 12px;border-radius:10px;background:rgba(255,205,0,.14)}
-.rc-stay__mid b{font-size:22px;color:var(--c-yellow);margin:0;line-height:1}
-.rc-stay__mid small{color:var(--c-yellow);opacity:.8}
-.rc-stay__end{text-align:right}
-.rc-dl{margin:0;display:grid}
-.rc-dl div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--c-border-soft)}
-.rc-dl div:last-child{border-bottom:0}
-.rc-dl dt{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--c-muted)}
-.rc-dl dt .icon{color:var(--c-faint)}
-.rc-dl dd{margin:0;font-weight:600;color:var(--c-ink);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
-.rc-total{display:flex;align-items:baseline;justify-content:space-between;padding-top:14px;border-top:2px dashed var(--c-border)}
-.rc-total span{font-weight:700;color:var(--c-ink)}
-.rc-total b{font-size:26px;font-weight:800;color:var(--c-ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.rc-actions{display:grid;gap:8px}
-.rc-actions .btn{width:100%}
-.rc-note{display:flex;gap:8px;font-size:12.5px;color:var(--c-muted);line-height:1.45}
-.rc-note .icon{color:var(--c-faint);margin-top:1px}
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+.modal__form{display:flex;flex-direction:column;max-height:calc(100vh - 48px)}
+.modal__header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px 8px}
+.modal__title{font-size:19px;font-weight:800}
+.modal__subtitle{margin-top:4px;font-size:13.5px;color:var(--c-muted)}
+.modal__body{padding:12px 24px 22px;overflow-y:auto}
+.modal__footer{display:flex;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:1px solid var(--c-border);background:#FAFBFD;border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .span-2{grid-column:1/-1}
+.alert{display:flex;gap:12px;padding:14px;border-radius:var(--radius);font-size:14px}
+.alert .icon{margin-top:1px}
+.alert--danger{background:var(--c-red-50);color:#7A1B13}
+.alert--danger .icon{color:var(--c-red)}
 
-@@media (max-width:1200px){
-  .rc-layout{grid-template-columns:minmax(0,1fr) 320px}
-  .rc-grid--3{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@@media (max-width:992px){
-  .admin{grid-template-columns:minmax(0,1fr);grid-template-areas:"navbar" "main"}
-  .navbar__brand{width:auto;border-right:0;padding:0 8px 0 16px}
-  .navbar__body{padding:0 16px 0 0}
-  .sidebar{position:fixed;top:var(--navbar-h);left:0;bottom:0;z-index:65;width:min(var(--sidebar-w),86vw);height:auto;transform:translateX(-100%);transition:transform .25s ease;box-shadow:var(--shadow-lg)}
-  .sidebar.is-open{transform:none}
-  .admin__main{padding:24px 20px 48px}
-}
-
-@@media (max-width:640px){
-  .navbar__search,.navbar__divider,.navbar__chip,.user-btn__text{display:none}
-  .brand-text small{display:none}
-  .page-header{flex-direction:column;align-items:stretch}
-  .page-title{font-size:23px}
-  .page-actions .btn{flex:1}
-  .stats{grid-template-columns:1fr 1fr;gap:10px}
-  .stat{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
-  .stat__value{font-size:20px}
-  .card__header,.table-toolbar{padding-left:16px;padding-right:16px}
-  .table-toolbar__search{flex-basis:100%;max-width:none}
-  .table-toolbar .select{flex:1}
-  .table-toolbar__meta{width:100%;margin-left:0}
-  .card__footer{padding:12px 16px}
-  .form-grid{grid-template-columns:1fr}
-  .modal__header,.modal__body,.modal__footer{padding-left:18px;padding-right:18px}
-}
+/* Bildirim (toast) */
+.toast{position:fixed;right:24px;bottom:24px;z-index:100;display:flex;align-items:center;gap:10px;max-width:min(420px,calc(100% - 32px));padding:12px 16px;border-radius:var(--radius);background:var(--c-ink);color:#fff;font-size:14px;font-weight:500;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.is-visible{opacity:1;transform:none}
+.toast .icon{color:var(--c-yellow)}
 
 /* ── 7. SAYFA: YENİ REZERVASYON ───────────────────────────────────────── */
 .rc-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
@@ -484,12 +418,479 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .rc-note{display:flex;gap:8px;font-size:12.5px;color:var(--c-muted);line-height:1.45}
 .rc-note .icon{color:var(--c-faint);margin-top:1px}
 
-/* ════════════════════════════════════════════════════════════════════════
-     SCRIPT → wwwroot/js/admin.js  (tüm sayfalarda ortak: navbar + sidebar)
-     ════════════════════════════════════════════════════════════════════════ */
+@@media (max-width:1280px){
+  .rc-layout{grid-template-columns:minmax(0,1fr) 320px}
+  .rc-grid--3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@@media (max-width:992px){
+  .rc-layout{grid-template-columns:1fr}
+  .rc-summary{position:static}
+}
+@@media (max-width:768px){
+  .rc-body{padding:4px 16px 18px}
+  .rc-grid,.rc-grid--3{grid-template-columns:1fr}
+  .rc-status{grid-template-columns:1fr 1fr}
+}
+
+/* ── 8. RESPONSIVE ────────────────────────────────────────────────────── */
+@@media (max-width:1280px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .navbar__chip--clock{display:none}
+}
+
+        @@media (max-width:992px) {
+  .admin{grid-template-columns:minmax(0,1fr);grid-template-areas:"navbar" "main"}
+  .navbar__brand{width:auto;border-right:0;padding:0 8px 0 16px}
+  .navbar__body{padding:0 16px 0 0}
+  .sidebar{position:fixed;top:var(--navbar-h);left:0;bottom:0;z-index:65;width:min(var(--sidebar-w),86vw);height:auto;transform:translateX(-100%);transition:transform .25s ease;box-shadow:var(--shadow-lg)}
+  .sidebar.is-open{transform:none}
+  .admin__main{padding:24px 20px 48px}
+}
+
+        @@media (max-width:768px) {
+  .navbar__search,.navbar__divider,.navbar__chip,.user-btn__text{display:none}
+  .brand-text small{display:none}
+  .page-header{flex-direction:column;align-items:stretch}
+  .page-title{font-size:23px}
+  .page-actions .btn{flex:1}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
+  .stat__value{font-size:20px}
+  .card__header,.table-toolbar{padding-left:16px;padding-right:16px}
+  .table-toolbar__search{flex-basis:100%;max-width:none}
+  .table-toolbar .select{flex:1}
+  .table-toolbar__meta{width:100%;margin-left:0}
+  .card__footer{padding:12px 16px}
+  .form-grid{grid-template-columns:1fr}
+  .modal__header,.modal__body,.modal__footer{padding-left:18px;padding-right:18px}
+}
+
+        @@media (prefers-reduced-motion:reduce) {
+            *, *::before, *::after {
+                transition: none !important;
+                animation: none !important
+            }
+        }
 </style>
 </head>
+
 <body>
+<!-- ════════════════════════════════════════════════════════════════════════
+     PARTIAL: Views/Shared/_IconSprite.cshtml
+     Tüm ikonlar tek yerde tanımlanır; kullanım: <svg class="icon"><use href="#i-home"/></svg>
+     ════════════════════════════════════════════════════════════════════════ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- Arayüz -->
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.5 4.5v15M14 10l-2 2 2 2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9.5a6 6 0 1112 0c0 4.5 1.8 6 1.8 6H4.2S6 14 6 9.5zM10 19a2.2 2.2 0 004 0"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 014.8 1c0 1.7-2.4 2.2-2.4 3.6M12 17h.01"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.8 2.8 0 00-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10.5 11v5.5M13.5 11v5.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.5 20h19L12 3.5zM12 10v4.5M12 17.5h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11A6.5 6.5 0 0112 3.5 6.5 6.5 0 0118.5 10c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2.5l3 3-3 3M4 11.5v-1a5 5 0 015-5h11M7 21.5l-3-3 3-3M20 12.5v1a5 5 0 01-5 5H4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8zM3.5 12.5l8.5 4.5 8.5-4.5M3.5 16.5L12 21l8.5-4.5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="5.5" ry="2.5"/><path d="M3.5 7v4c0 1.4 2.5 2.5 5.5 2.5M3.5 11v4c0 1.4 2.5 2.5 5.5 2.5"/><ellipse cx="15" cy="13" rx="5.5" ry="2.5"/><path d="M9.5 13v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4"/></symbol>
+  <!-- Menü -->
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="8" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 011-1h7.7a1 1 0 01.7.3l7.8 7.8a1 1 0 010 1.4l-7.7 7.7a1 1 0 01-1.4 0l-7.8-7.8a1 1 0 01-.3-.7z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4.5L3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5zM9 4.5v13M15 6.5v13"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8.5"/></symbol>
+  <symbol id="i-booking" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5v-1h6v1M9 10h6M9 14h4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4.5 9.5 9 5M4.5 9.5h10a5 5 0 010 10H11"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.3"/><path d="M3 19.5c.9-3.1 3.2-4.8 6-4.8s5.1 1.7 6 4.8M16 4.9a3.2 3.2 0 010 6.2M18.3 14.8c1.5.7 2.4 2.2 2.8 4.7"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.5l8.5-8.5M16 7.5l2.5 2.5M14 9.5l2 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 5.5h15a1 1 0 011 1v9a1 1 0 01-1 1H10l-4.5 3.5v-3.5h-1a1 1 0 01-1-1v-9a1 1 0 011-1z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5h14.5A1.5 1.5 0 0120 9v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 18V6a1.5 1.5 0 011.5-1.5H16"/><path d="M16 14h.01"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2.5-1.5-2.5 1.5-2-1.5-2 1.5-2.5-1.5L6 20.5z"/><path d="M9 8h6M9 11.5h6M9 15h3"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></symbol>
+  <symbol id="i-user-cog" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M4 20c.8-3.4 3.2-5.2 6-5.2 1 0 2 .2 2.8.6"/><circle cx="18" cy="17" r="2"/><path d="M18 13.5V15M18 19v1.5M21.5 17H20M16 17h-1.5"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14.5 4H18a2 2 0 012 2v12a2 2 0 01-2 2h-3.5M10 16.5L5.5 12 10 7.5M5.5 12H15"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.6 3.8-5.4 7-5.4s6 1.8 7 5.4"/></symbol>
+  <!-- Kategori ikonları -->
+  <symbol id="c-stuga" viewBox="0 0 24 24"><path d="M3.5 11.5L12 5l8.5 6.5M5.5 10v10h13V10M16 7.5V4.5h2v4.5M10 20v-5h4v5"/></symbol>
+  <symbol id="c-fjallstuga" viewBox="0 0 24 24"><path d="M2.5 19.5l6-10 3.5 5.8M10 19.5l5.5-7.5 6 7.5M2.5 19.5h19M6.8 12.3l1.7 1.2 1.6-1.4"/></symbol>
+  <symbol id="c-skargard" viewBox="0 0 24 24"><path d="M3 17c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0M3 20.5c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0M8 14V9.5l4-3 4 3V14"/></symbol>
+  <symbol id="c-lagenhet" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 7.5h1.5M13.5 7.5H15M9 11h1.5M13.5 11H15M9 14.5h1.5M13.5 14.5H15M10.5 20.5v-3h3v3"/></symbol>
+  <symbol id="c-herrgard" viewBox="0 0 24 24"><path d="M3 20.5h18M4.5 20.5V10h15v10.5M3 10l9-5.5 9 5.5M8 13v4.5M12 13v4.5M16 13v4.5"/></symbol>
+  <symbol id="c-glaskupol" viewBox="0 0 24 24"><path d="M4.5 19.5a7.5 7.5 0 0115 0M3.5 19.5h17M9 13.5c.8-1.4 1.9-2.2 3-2.5M18.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></symbol>
+  <symbol id="c-tradhus" viewBox="0 0 24 24"><path d="M12 21v-6.5M9 21h6M7.5 14.5V10L12 6.5l4.5 3.5v4.5zM10.5 14.5V12h3v2.5M4 9c0-3 2-5 4-5.5M20 9c0-3-2-5-4-5.5"/></symbol>
+  <symbol id="c-husbat" viewBox="0 0 24 24"><path d="M3.5 14.5h17l-2.2 4H5.7zM6.5 14.5V10h11v4.5M9.5 10V7h5v3M2.5 21.5c1.5-.8 3-.8 4.5 0s3 .8 4.5 0 3-.8 4.5 0 3 .8 4.5 0"/></symbol>
+  <symbol id="c-torp" viewBox="0 0 24 24"><path d="M4 20.5V10l8-6 8 6v10.5zM3 20.5h18M9.5 20.5v-5h5v5M10.5 9h3v3h-3zM12 9v3M10.5 10.5h3"/></symbol>
+  <symbol id="c-fyr" viewBox="0 0 24 24"><path d="M10 20.5l1-12h2l1 12M8.5 20.5h7M10 8.5l.5-3h3l.5 3M12 3.5v2M5.5 6.5L3.5 5.5M18.5 6.5l2-1M5.5 9.5h-2M18.5 9.5h2"/></symbol>
+  <!-- İsveç bayrağı -->
+  <symbol id="flag-se" viewBox="0 0 16 10"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC00"/><rect y="4" width="16" height="2" fill="#FECC00"/></symbol>
+</svg>
+
+
+<div class="admin" id="admin">
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       COMPONENT: AdminNavbar
+       Views/Shared/Components/AdminNavbar/Default.cshtml
+       Layout'ta: @@await Component.InvokeAsync("AdminNavbar")
+       Model önerisi: AdminNavbarViewModel { UserName, UserRole, Initials, Notifications }
+       ══════════════════════════════════════════════════════════════════════ -->
+  <header class="navbar admin__navbar">
+    <a href="#" class="navbar__brand" aria-label="Nordbo Admin ana sayfa">
+      <svg class="brand-logo" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#0B5CAD"/>
+        <rect x="11" y="0" width="5" height="36" fill="#FFCD00"/>
+        <rect x="0" y="15.5" width="36" height="5" fill="#FFCD00"/>
+        <path d="M21 13.5l5-4 5 4v0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-text"><b>Nordbo</b><small>Yönetim Paneli</small></span>
+    </a>
+
+    <div class="navbar__body">
+      <!-- Masaüstünde sidebar'ı daraltır/genişletir, mobilde çekmece olarak açar -->
+      <button type="button" class="icon-btn navbar__menu-btn" id="sidebarToggle" aria-label="Menüyü daralt" aria-controls="sidebar" aria-expanded="true" title="Menüyü daralt / genişlet ( [ )">
+        <svg class="icon"><use href="#i-sidebar"/></svg>
+      </button>
+
+      <form class="navbar__search" role="search" action="#" onsubmit="return false">
+        <label for="globalSearch" class="sr-only">Panelde ara</label>
+        <svg class="icon icon-sm"><use href="#i-search"/></svg>
+        <input type="search" id="globalSearch" name="q" placeholder="İlan, rezervasyon, misafir veya ev sahibi ara…" autocomplete="off">
+        <kbd>/</kbd>
+      </form>
+
+      <div class="navbar__actions">
+        <span class="navbar__chip navbar__chip--clock" title="İsveç saati">
+          <svg class="icon icon-sm"><use href="#i-clock"/></svg>
+          <span>Stockholm <b id="stockholmClock">--:--</b></span>
+        </span>
+        <span class="navbar__chip" title="Platform para birimi">
+          <svg class="flag" viewBox="0 0 16 10" aria-hidden="true"><use href="#flag-se"/></svg>
+          SEK <small>· moms %12</small>
+        </span>
+
+        <button type="button" class="icon-btn" aria-label="Yardım merkezi" data-toast="Yardım merkezi yakında eklenecek.">
+          <svg class="icon"><use href="#i-help"/></svg>
+        </button>
+
+        <div class="dropdown" data-dropdown>
+          <button type="button" class="icon-btn" aria-label="Bildirimler (3 yeni)" aria-haspopup="true" aria-expanded="false" data-dropdown-toggle>
+            <svg class="icon"><use href="#i-bell"/></svg>
+            <span class="icon-btn__dot" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown__panel" style="width:320px">
+            <div class="dropdown__head">Bildirimler <a href="#">Tümünü gör</a></div>
+            <a href="#" class="notif"><span class="notif__icon"><svg class="icon icon-sm"><use href="#i-shield"/></svg></span><span><b>4 ev sahibi BankID doğrulaması bekliyor</b><small>12 dakika önce</small></span></a>
+            <a href="#" class="notif"><span class="notif__icon"><svg class="icon icon-sm"><use href="#i-home"/></svg></span><span><b>Yeni ilan: Åre'de fjällstuga</b><small>1 saat önce · onay bekliyor</small></span></a>
+            <a href="#" class="notif"><span class="notif__icon"><svg class="icon icon-sm"><use href="#i-undo"/></svg></span><span><b>2 iade talebi incelenmeli</b><small>Bugün 09:14</small></span></a>
+          </div>
+        </div>
+
+        <span class="navbar__divider" aria-hidden="true"></span>
+
+        <div class="dropdown" data-dropdown>
+          <button type="button" class="user-btn" aria-haspopup="true" aria-expanded="false" data-dropdown-toggle>
+            <span class="avatar" aria-hidden="true">EL</span>
+            <span class="user-btn__text"><b>Elin Lindberg</b><small>Süper Yönetici</small></span>
+            <svg class="icon icon-sm"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="dropdown__panel">
+            <a href="#" class="dropdown__item"><svg class="icon icon-sm"><use href="#i-user"/></svg>Profilim</a>
+            <a href="#" class="dropdown__item"><svg class="icon icon-sm"><use href="#i-settings"/></svg>Hesap ayarları</a>
+            <div class="dropdown__sep"></div>
+            <!-- Razor: <form asp-controller="Account" asp-action="Logout" method="post"> -->
+            <a href="#" class="dropdown__item dropdown__item--danger"><svg class="icon icon-sm"><use href="#i-logout"/></svg>Çıkış yap</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- /COMPONENT: AdminNavbar -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       COMPONENT: AdminSidebar
+       Views/Shared/Components/AdminSidebar/Default.cshtml
+       Layout'ta: @@await Component.InvokeAsync("AdminSidebar")
+       Aktif menü: ViewContext.RouteData.Values["controller"] ile "is-active" verilir.
+       Rozet sayıları ViewComponent içinde servislerden okunur.
+       ══════════════════════════════════════════════════════════════════════ -->
+  <aside class="sidebar admin__sidebar" id="sidebar" aria-label="Yönetim menüsü">
+    <nav class="sidebar__nav">
+
+      <details class="nav-group" open>
+        <summary class="nav-group__title">Genel Bakış <svg class="icon icon-xs"><use href="#i-chevron-down"/></svg></summary>
+        <ul class="nav-list">
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-dashboard"/></svg><span>Gösterge Paneli</span></a></li>
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-calendar"/></svg><span>Doluluk Takvimi</span></a></li>
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-chart"/></svg><span>Raporlar</span></a></li>
+        </ul>
+      </details>
+
+      <details class="nav-group" open>
+        <summary class="nav-group__title">İlan Yönetimi <svg class="icon icon-xs"><use href="#i-chevron-down"/></svg></summary>
+        <ul class="nav-list">
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-home"/></svg><span>İlanlar</span><span class="nav-badge nav-badge--new">7</span></a></li>
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-tag"/></svg><span>Kategoriler</span></a></li>
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-sparkle"/></svg><span>Olanaklar</span></a></li>
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-map"/></svg><span>Bölgeler (Län)</span></a></li>
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-image"/></svg><span>Fotoğraf Onayı</span><span class="nav-badge">12</span></a></li>
+        </ul>
+      </details>
+
+      <details class="nav-group" open>
+        <summary class="nav-group__title">Rezervasyon &amp; Ödeme <svg class="icon icon-xs"><use href="#i-chevron-down"/></svg></summary>
+        <ul class="nav-list">
+          <li><a asp-controller="Reservation" asp-action="Index" class="nav-link is-active" aria-current="page"><svg class="icon"><use href="#i-booking"/></svg><span>Rezervasyonlar</span></a></li>
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-card"/></svg><span>Ödemeler</span></a></li>
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-undo"/></svg><span>İptal &amp; İadeler</span><span class="nav-badge nav-badge--alert">2</span></a></li>
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-wallet"/></svg><span>Ev Sahibi Ödemeleri</span></a></li>
+        </ul>
+      </details>
+
+      <details class="nav-group" open>
+        <summary class="nav-group__title">Kullanıcılar <svg class="icon icon-xs"><use href="#i-chevron-down"/></svg></summary>
+        <ul class="nav-list">
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-users"/></svg><span>Misafirler</span></a></li>
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-key"/></svg><span>Ev Sahipleri</span></a></li>
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-shield"/></svg><span>BankID Doğrulama</span><span class="nav-badge nav-badge--alert">4</span></a></li>
+        </ul>
+      </details>
+
+      <details class="nav-group" open>
+        <summary class="nav-group__title">Topluluk <svg class="icon icon-xs"><use href="#i-chevron-down"/></svg></summary>
+        <ul class="nav-list">
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-star"/></svg><span>Değerlendirmeler</span></a></li>
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-chat"/></svg><span>Destek Talepleri</span><span class="nav-badge">5</span></a></li>
+        </ul>
+      </details>
+
+      <details class="nav-group" open>
+        <summary class="nav-group__title">Sistem <svg class="icon icon-xs"><use href="#i-chevron-down"/></svg></summary>
+        <ul class="nav-list">
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-receipt"/></svg><span>Vergi &amp; Moms</span></a></li>
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-user-cog"/></svg><span>Yöneticiler &amp; Roller</span></a></li>
+          <li><a href="#" class="nav-link"><svg class="icon"><use href="#i-settings"/></svg><span>Ayarlar</span></a></li>
+        </ul>
+      </details>
+    </nav>
+
+    <div class="sidebar__footer">
+      <div class="status-card">
+        <span class="status-card__dot" aria-hidden="true"></span>
+        <div><b>Tüm servisler çalışıyor</b><small>Swish · Klarna · BankID</small></div>
+      </div>
+    </div>
+  </aside>
+  <div class="admin__backdrop" id="sidebarBackdrop"></div>
+  <div class="nav-tooltip" id="navTooltip" role="tooltip" hidden></div>
+  <!-- /COMPONENT: AdminSidebar -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       MAIN — _AdminLayout.cshtml içinde @@RenderBody() buraya gelir
+       ══════════════════════════════════════════════════════════════════════ -->
+  <main class="admin__main" id="main">
+    <div class="container">
+
+      <!-- ════════════════════════════════════════════════════════════════
+           PAGE: Views/Reservation/CreateReservation.cshtml
+           ════════════════════════════════════════════════════════════════ -->
+
+      <section class="page-header">
+        <div>
+          <ol class="breadcrumb">
+            <li><a href="#">Gösterge Paneli</a></li>
+            <li><a asp-action="Index">Rezervasyonlar</a></li>
+            <li><span aria-current="page">Yeni Rezervasyon</span></li>
+          </ol>
+          <h1 class="page-title">Yeni Rezervasyon</h1>
+          <p class="page-subtitle">Bir misafir için konaklama rezervasyonu oluşturun. Sağdaki özet siz yazdıkça güncellenir.</p>
+        </div>
+        <div class="page-actions">
+          <a asp-action="Index" class="btn btn--secondary"><svg class="icon icon-sm"><use href="#i-chevron-left"/></svg>Listeye Dön</a>
+        </div>
+      </section>
+
+      <form asp-action="CreateReservation" method="post" id="rzForm">
+        <div asp-validation-summary="ModelOnly" class="rc-errors"></div>
+        <div class="rc-layout">
+
+          <!-- ── Sol: form kartları ── -->
+          <div class="rc-forms">
+
+            <!-- Kimler / Nerede -->
+            <section class="card">
+              <div class="card__header">
+                <div class="rc-head">
+                  <span class="rc-step">1</span>
+                  <div><h2 class="card__title">Misafir ve konaklama</h2><p class="rc-sub">Kayıtlı kullanıcının ve evin Id'sini girin.</p></div>
+                </div>
+              </div>
+              <div class="rc-body">
+                <div class="rc-grid">
+                  <div class="field">
+                    <label class="field__label" for="AppUserId">Kullanıcı Id <span class="rc-req">*</span></label>
+                    <div class="rc-input-icon">
+                      <svg class="icon icon-sm"><use href="#i-user"/></svg>
+                      <input asp-for="AppUserId" class="input rc-mono" required autocomplete="off" spellcheck="false" placeholder="Örn. 675e10a7b2c4d8e91f3a0b21">
+                    </div>
+                    <span asp-validation-for="AppUserId" class="field-validation-error"></span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="HouseId">Konaklama Id <span class="rc-req">*</span></label>
+                    <div class="rc-input-icon">
+                      <svg class="icon icon-sm"><use href="#i-home"/></svg>
+                      <input asp-for="HouseId" class="input rc-mono" required autocomplete="off" spellcheck="false" placeholder="Örn. 675f2b19a8c3e47d5b0e9a01">
+                    </div>
+                    <span asp-validation-for="HouseId" class="field-validation-error"></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Ne zaman / Kaç kişi -->
+            <section class="card">
+              <div class="card__header">
+                <div class="rc-head">
+                  <span class="rc-step">2</span>
+                  <div><h2 class="card__title">Tarihler ve misafir sayısı</h2><p class="rc-sub">Giriş 15:00'ten sonra, çıkış 11:00'e kadar yapılır.</p></div>
+                </div>
+              </div>
+              <div class="rc-body">
+                <div class="rc-grid rc-grid--3">
+                  <div class="field">
+                    <label class="field__label" for="CheckInDate">Giriş tarihi <span class="rc-req">*</span></label>
+                    <input asp-for="CheckInDate" class="input" type="date" required>
+                    <span asp-validation-for="CheckInDate" class="field-validation-error"></span>
+                  </div>
+                  <div class="field" id="checkOutField">
+                    <label class="field__label" for="CheckOutDate">Çıkış tarihi <span class="rc-req">*</span></label>
+                    <input asp-for="CheckOutDate" class="input" type="date" required>
+                    <span class="field__error" id="dateError" hidden>Çıkış tarihi girişten sonra olmalı.</span>
+                    <span asp-validation-for="CheckOutDate" class="field-validation-error"></span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="GuestCount">Misafir sayısı <span class="rc-req">*</span></label>
+                    <div class="rc-stepper">
+                      <button type="button" class="rc-step-btn" data-step="-1" aria-label="Misafir sayısını azalt">−</button>
+                      <input asp-for="GuestCount" class="input" type="number" min="1" max="20" required>
+                      <button type="button" class="rc-step-btn" data-step="1" aria-label="Misafir sayısını artır">+</button>
+                    </div>
+                    <span asp-validation-for="GuestCount" class="field-validation-error"></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Ödeme ve durum -->
+            <section class="card">
+              <div class="card__header">
+                <div class="rc-head">
+                  <span class="rc-step">3</span>
+                  <div><h2 class="card__title">Ücret ve durum</h2><p class="rc-sub">Toplam tutar temizlik ve hizmet bedeli dahil girilir.</p></div>
+                </div>
+              </div>
+              <div class="rc-body">
+                <div class="rc-grid">
+                  <div class="field">
+                    <label class="field__label" for="TotalPrice">Toplam tutar <span class="rc-req">*</span></label>
+                    <div class="rc-suffix">
+                      <input asp-for="TotalPrice" class="input" type="number" min="0" step="1" required placeholder="0">
+                      <span>SEK</span>
+                    </div>
+                    <span class="field__hint" id="perNight">Gecelik ortalama: —</span>
+                    <span asp-validation-for="TotalPrice" class="field-validation-error"></span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="CreatedDate">Oluşturulma tarihi</label>
+                    <input asp-for="CreatedDate" class="input" type="datetime-local">
+                    <span class="field__hint">Boş bırakılırsa şu anki zaman kullanılır.</span>
+                    <span asp-validation-for="CreatedDate" class="field-validation-error"></span>
+                  </div>
+                  <div class="field rc-full">
+                    <span class="field__label" id="statusLabel">Rezervasyon durumu</span>
+                    <div class="rc-status" role="radiogroup" aria-labelledby="statusLabel">
+                      <label><input type="radio" asp-for="Status" value="Beklemede"><span><i class="rc-dot rc-dot--warning"></i>Beklemede</span></label>
+                      <label><input type="radio" asp-for="Status" value="Onaylandı"><span><i class="rc-dot rc-dot--success"></i>Onaylandı</span></label>
+                      <label><input type="radio" asp-for="Status" value="Tamamlandı"><span><i class="rc-dot rc-dot--neutral"></i>Tamamlandı</span></label>
+                      <label><input type="radio" asp-for="Status" value="İptal Edildi"><span><i class="rc-dot rc-dot--danger"></i>İptal Edildi</span></label>
+                    </div>
+                    <span asp-validation-for="Status" class="field-validation-error"></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- ── Sağ: canlı özet ── -->
+          <aside class="card rc-summary" aria-label="Rezervasyon özeti">
+            <div class="rc-summary__top">
+              <span class="rc-summary__label">Rezervasyon özeti</span>
+              <span class="badge badge--dot badge--warning" id="sumStatus">Beklemede</span>
+            </div>
+
+            <div class="rc-stay">
+              <div><small>Giriş</small><b id="sumIn">—</b><span id="sumInDay">&nbsp;</span></div>
+              <div class="rc-stay__mid"><b id="sumNights">0</b><small>gece</small></div>
+              <div class="rc-stay__end"><small>Çıkış</small><b id="sumOut">—</b><span id="sumOutDay">&nbsp;</span></div>
+            </div>
+
+            <dl class="rc-dl">
+              <div><dt><svg class="icon icon-sm"><use href="#i-user"/></svg>Kullanıcı</dt><dd class="rc-mono" id="sumUser">—</dd></div>
+              <div><dt><svg class="icon icon-sm"><use href="#i-home"/></svg>Konaklama</dt><dd class="rc-mono" id="sumHouse">—</dd></div>
+              <div><dt><svg class="icon icon-sm"><use href="#i-users"/></svg>Misafir</dt><dd id="sumGuests">—</dd></div>
+              <div><dt><svg class="icon icon-sm"><use href="#i-coins"/></svg>Gecelik ort.</dt><dd id="sumPerNight">—</dd></div>
+            </dl>
+
+            <div class="rc-total">
+              <span>Toplam</span>
+              <b id="sumTotal">0 SEK</b>
+            </div>
+
+            <div class="rc-actions">
+              <button type="submit" class="btn btn--primary">
+                <svg class="icon icon-sm"><use href="#i-check"/></svg>Rezervasyonu Oluştur
+              </button>
+              <a asp-action="Index" class="btn btn--secondary">Vazgeç</a>
+            </div>
+            <p class="rc-note"><svg class="icon icon-sm"><use href="#i-shield"/></svg>Kayıt yalnızca yöneticiler tarafından oluşturulabilir; misafire otomatik e-posta gönderilmez.</p>
+          </aside>
+        </div>
+      </form>
+
+      <!-- /PAGE -->
+
+    </div>
+  </main>
+</div>
+
+
+<!-- Bildirim -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg class="icon"><use href="#i-check"/></svg><span id="toastText"></span>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════════════════
+     SCRIPT → wwwroot/js/admin.js  (tüm sayfalarda ortak: navbar + sidebar)
+     ════════════════════════════════════════════════════════════════════════ -->
 <script>
 (() => {
   "use strict";
@@ -635,10 +1036,13 @@ button{background:none;border:0;padding:0;cursor:pointer}
     // Varsayılanlar: bugün + 3 gece, 2 misafir, oluşturulma = şimdi
     var now = new Date();
     var iso = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
-    if (!inEl.value) inEl.value = iso(now);
-    if (!outEl.value) { var o = new Date(now); o.setDate(o.getDate() + 3); outEl.value = iso(o); }
+    // DTO ilk açılışta boş geldiğinde tarih alanları "0001-01-01" olarak dolar; bunları boş kabul et
+    var isEmptyDate = function (el) { return !el.value || el.value.indexOf("0001-01-01") === 0; };
+    if (isEmptyDate(inEl)) inEl.value = iso(now);
+    if (isEmptyDate(outEl)) { var o = new Date(now); o.setDate(o.getDate() + 3); outEl.value = iso(o); }
     if (!guests.value || guests.value === "0") guests.value = 2;
-    if (!$("CreatedDate").value) $("CreatedDate").value = iso(now) + "T" + pad(now.getHours()) + ":" + pad(now.getMinutes());
+    if (price.value === "0") price.value = "";
+    if (isEmptyDate($("CreatedDate"))) $("CreatedDate").value = iso(now) + "T" + pad(now.getHours()) + ":" + pad(now.getMinutes());
     if (!form.querySelector('input[name="Status"]:checked')) form.querySelector('input[name="Status"][value="Beklemede"]').checked = true;
 
     function nights() {
@@ -697,14 +1101,6 @@ button{background:none;border:0;padding:0;cursor:pointer}
   })();
 </script>
 
-<script>
-  // Önizlemede form gönderilmez
-  document.getElementById("rzForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (e.defaultPrevented && window.adminToast) window.adminToast("Önizleme: kayıt backend'e bağlanınca oluşturulacak.");
-  });
-</script>
 </body>
 </html>
-
 
