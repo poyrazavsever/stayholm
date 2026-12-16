@@ -17,6 +17,7 @@ builder.Services.AddAutoMapper(typeof(Program));
 // 3) Servisler
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<IReservationService, ReservationService>();
 // İleride: IHouseService, IReviewService, IReservationService, IAppUserService ... aynı şekilde
 
 builder.Services.AddControllersWithViews();
